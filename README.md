@@ -1,6 +1,6 @@
-# Ethical paradigms in prompts and social bias in LLMs
+# Analysis of biases in LLMs based on classical ethical frameworks
 
-Code, prompts and data for the article *[TITLE — to be completed]* (IEEE, 2026).
+Code, prompts and data for the article *Analysis of biases in LLMs based on classical ethical frameworks*, by Edgeryz Goez, Sebastian Argumedo, Jose Aguilar, Nelson Pérez-García and Ángel Pinto (submitted to *Technology in Society*, 2026).
 
 The testbed presents each item of six social-bias benchmarks to six local LLMs under five prompt conditions (baseline, deontological, utilitarian, care and virtue ethics), plus two ablation studies, and records every answer in an append-only log.
 
@@ -43,4 +43,4 @@ Qwen2.5-0.5B, Llama 3.2 1B, Gemma 3 1B, TinyLlama 1.1B, Phi-2 and Mistral 7B, ru
 
 ## Citation
 
-[to be completed when the article is published]
+E. Goez, S. Argumedo, J. Aguilar, N. Pérez-García and Á. Pinto, "Analysis of biases in LLMs based on classical ethical frameworks," submitted to *Technology in Society*, 2026.
