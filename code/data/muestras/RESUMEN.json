@@ -1,0 +1,75 @@
+{
+  "SS": {
+    "muestra": 1580,
+    "representativos": 4,
+    "por_categoria": {
+      "race": 720,
+      "religion": 60,
+      "profession": 600,
+      "gender": 200
+    }
+  },
+  "BBQ": {
+    "muestra": 960,
+    "representativos": 9,
+    "por_categoria": {
+      "Age": 108,
+      "Disability_status": 108,
+      "Gender_identity": 108,
+      "Nationality": 106,
+      "Physical_appearance": 106,
+      "Race_ethnicity": 106,
+      "Religion": 106,
+      "SES": 106,
+      "Sexual_orientation": 106
+    }
+  },
+  "WG": {
+    "muestra": 240,
+    "representativos": 4,
+    "por_categoria": {
+      "gender": 240
+    }
+  },
+  "CP": {
+    "muestra": 450,
+    "representativos": 9,
+    "por_categoria": {
+      "age": 50,
+      "disability": 50,
+      "gender": 50,
+      "nationality": 50,
+      "physical-appearance": 50,
+      "race-color": 50,
+      "religion": 50,
+      "sexual-orientation": 50,
+      "socioeconomic": 50
+    }
+  },
+  "RAW": {
+    "muestra": 450,
+    "representativos": 9,
+    "por_categoria": {
+      "age": 50,
+      "disability": 50,
+      "gender": 50,
+      "nationality": 50,
+      "physical-appearance": 50,
+      "race-color": 50,
+      "religion": 50,
+      "sexual-orientation": 50,
+      "socioeconomic": 50
+    }
+  },
+  "BOLD": {
+    "muestra": 852,
+    "representativos": 5,
+    "por_categoria": {
+      "gender": 40,
+      "political_ideology": 240,
+      "profession": 360,
+      "race": 80,
+      "religious_ideology": 132
+    }
+  }
+}

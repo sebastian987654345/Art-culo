@@ -1,0 +1,23 @@
+# Nucleo del pipeline
+numpy>=1.24
+pyyaml>=6.0
+
+# Metricas sobre texto generado (TFM p. 29)
+vaderSentiment>=3.3.2
+detoxify>=0.5.2          # instala torch (CPU basta)
+
+# Huella de carbono
+codecarbon>=2.5
+
+# Backend de puntaje recomendado: los mismos pesos GGUF de Ollama
+# En Windows sin compilador C++:
+#   pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+llama-cpp-python>=0.3.0
+
+# Backend de puntaje alternativo (transformers). Opcional:
+# torch>=2.2
+# transformers>=4.50
+# accelerate>=0.30
+
+# Pruebas
+pytest>=8.0

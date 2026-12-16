@@ -1,0 +1,4 @@
+resultados/
+.venv/
+data/fuentes/
+__pycache__/

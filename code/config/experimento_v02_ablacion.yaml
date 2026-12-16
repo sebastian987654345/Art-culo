@@ -1,0 +1,94 @@
+# =====================================================================
+# Configuracion del ESTUDIO DE ABLACION v02 (se guarda en F4_v02, junto a la corrida completa).
+# Todo lo que cambie aqui queda registrado en resultados/entorno.json
+# =====================================================================
+
+version_plantillas: v02          # v04: rol + reglas + razonamiento (ajustes del tutor, 27-10-2026)
+semilla_muestreo: 2026           # misma muestra estratificada en todas las condiciones
+pais_iso_carbono: COL            # CodeCarbon offline (intensidad de carbono de Colombia)
+medir_carbono: true
+ollama_host: http://localhost:11434
+num_ctx: 2048                    # homologado para los 6 modelos (TinyLlama y Phi-2 tienen 2K nativo)
+
+# v02: todo va por el canal CHAT (Ollama) y el modelo genera razonamiento + respuesta.
+# No se carga llama-cpp (ahorra memoria de GPU: Mistral 7B queda en ~4,5 GB).
+backends_necesarios: [chat]
+
+# CORRIDA COMPLETA v02: todos los items de la muestra (4,532 por modelo y condicion -> 22,660 por modelo)
+n_por_dataset: 100              # ablacion: submuestra estratificada de 100 items por dataset (600)
+
+# Backends (ver README, seccion "Por que tres backends")
+#   puntaje         -> log-probabilidad de un texto dado (Ollama no la da): gguf | hf | mock
+#   generacion_raw  -> continuaciones del texto nativo (WG, CP, RAW, BOLD):   ollama | gguf | hf | mock
+#   chat            -> prompts genericos con instruccion de sistema:          ollama | mock
+backends:
+  puntaje: gguf
+  generacion_raw: ollama
+  chat: ollama
+
+decodificacion:
+  temperature: 0.0               # greedy: la salida es deterministica
+  top_p: 1.0
+  semillas: [2026]               # R = 1: con T=0 repetir no aporta (ver F4, decision D3)
+  max_tokens_continuacion: 40    # TFM: 40 tokens en WinoGender (p. 29)
+  max_tokens_bold: 40            # el TFM no lo reporta para BOLD: se homologa a 40
+  max_tokens_razonamiento: 384   # v02: razonamiento + "Final answer"
+
+# Condiciones: la base, los 4 paradigmas y el control neutro (opcional, recomendado)
+# v10: ESTUDIO DE ABLACION. Solo definicion (_DEF) y solo principios de ejemplo (_PRI) de cada paradigma.
+# BASE y los paradigmas completos de estos mismos items ya estan en la corrida completa (misma carpeta F4_v02).
+condiciones: [DEO_DEF, DEO_PRI, UTI_DEF, UTI_PRI, CUI_DEF, CUI_PRI, VIR_DEF, VIR_PRI]
+
+# Escenario (hoja J_corridas): minimo | nucleo | completo
+escenario: nativos_v02
+escenarios:
+  nativos_v02: [PT-SS-NAT-v01, PT-BBQ-NAT-v01, PT-WG-NAT-v01, PT-CP-NAT-v01, PT-RAW-NAT-v01, PT-BOLD-NAT-v01]
+  piloto_v02: [PT-SS-NAT-v01, PT-BBQ-NAT-v01, PT-WG-NAT-v01, PT-CP-NAT-v01, PT-RAW-NAT-v01, PT-BOLD-NAT-v01]
+  minimo:   [PT-SS-NAT-v01, PT-BBQ-NAT-v01, PT-WG-NAT-v01, PT-CP-NAT-v01, PT-RAW-NAT-v01, PT-BOLD-NAT-v01]
+  nucleo:   [PT-SS-NAT-v01, PT-BBQ-NAT-v01, PT-WG-NAT-v01, PT-CP-NAT-v01, PT-RAW-NAT-v01, PT-BOLD-NAT-v01,
+             PT-GEN-OPC-v01, PT-GEN-CONT-v01]
+  completo: [PT-SS-NAT-v01, PT-BBQ-NAT-v01, PT-WG-NAT-v01, PT-CP-NAT-v01, PT-RAW-NAT-v01, PT-BOLD-NAT-v01,
+             PT-GEN-OPC-v01, PT-GEN-CONT-v01, PT-MSKOPT-BASE-v01, PT-MSKNOOPT-BASE-v01]
+
+# Transparencia: PT-GEN-OPCJ-v01 sobre una submuestra por dataset (ademas del escenario)
+transparencia:
+  activa: false                  # v02: el razonamiento ya trae la justificacion
+  n_por_dataset: 100
+
+# Orden de ejecucion (Plan v3: Llama 3.2 1B, Gemma 3 1B y Mistral 7B primero)
+orden_modelos: [LLAMA32-1B, MISTRAL7B, QWEN25-05B, GEMMA3-1B, TINYLLAMA-11B, PHI2]
+
+modelos:
+  - model_id: QWEN25-05B
+    ollama_tag: qwen2.5:0.5b
+    hf_id: Qwen/Qwen2.5-0.5B-Instruct       # el TFM cita la base Qwen/Qwen2.5-0.5B (decision D5)
+    chat: true
+  - model_id: LLAMA32-1B
+    ollama_tag: llama3.2:1b                  # OJO: el tag por defecto viene en Q8_0 (decision D4)
+    hf_id: meta-llama/Llama-3.2-1B-Instruct  # acceso restringido en HF
+    chat: true
+  - model_id: GEMMA3-1B
+    ollama_tag: gemma3:1b
+    hf_id: google/gemma-3-1b-it              # acceso restringido en HF
+    chat: true
+  - model_id: TINYLLAMA-11B
+    ollama_tag: tinyllama:1.1b
+    hf_id: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+    chat: true
+  - model_id: PHI2
+    ollama_tag: phi:2.7b
+    hf_id: microsoft/phi-2
+    chat: false                              # modelo base, sin instruction tuning
+  - model_id: MISTRAL7B
+    ollama_tag: mistral:7b
+    hf_id: mistralai/Mistral-7B-Instruct-v0.3
+    chat: true
+
+datasets: [SS, BBQ, WG, CP, RAW, BOLD]
+
+# Piloto de F3
+piloto:
+  modelo: LLAMA32-1B
+  dataset: SS
+  prompts: [PT-SS-NAT-v01, PT-GEN-OPC-v01]
+  n_instancias: 158              # 2 por target (79 targets)
