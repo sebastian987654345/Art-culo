@@ -68,7 +68,7 @@ Runs can be resumed: the executor skips items that already have an answer in the
 
 ## Response log
 
-The full answer log (`G_ejecuciones.csv`, about 176 MB uncompressed) is being added to `results/logs/` in compressed form. Each row holds run_id, model and weight hash, prompt_id and version, dataset and instance_id, seed, temperature, top_p, maximum length, timestamp, reasoning, final answer, log-probabilities, status and duration.
+The answer logs are in `results/logs/` (see its README): the validator ablation (9,000 answers) and the consolidated log of the main run and the block ablation (`G_ejecuciones.csv`). Each row holds run_id, model and weight hash, prompt_id and version, dataset and instance_id, seed, temperature, top_p, maximum length, timestamp, reasoning, final answer, log-probabilities, status and duration.
 
 ## Citation
 
